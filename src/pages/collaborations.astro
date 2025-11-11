@@ -1,0 +1,30 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Markdown from '../components/Markdown.astro';
+const title = 'Collaborations & Links';
+const collabImports = import.meta.glob('../content/collaborations/*.md');
+const collabs = await Promise.all(
+    Object.entries(collabImports).map(async ([path, resolver]) => {
+        const module = (await resolver()) as any;
+        const collab = module?.default ?? module;
+        return {
+            ...collab,
+            url: '/collaborations/' + path.split('/').pop().replace(/\.md$/, '')
+        };
+    })
+);
+---
+
+<Layout title={title}>
+    <h1>Collaborations & Links</h1>
+    <ul>
+        {
+            collabs.map((collab) => (
+                <li style="margin-bottom:2em;">
+                    <h2>{collab.frontmatter?.title}</h2>
+                    <Markdown content={collab.content || collab.rawContent || ''} />
+                </li>
+            ))
+        }
+    </ul>
+</Layout>

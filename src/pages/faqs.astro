@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Markdown from '../components/Markdown.astro';
+const title = 'FAQs';
+
+// Load all markdown files in faqs content folder
+const faqImports = import.meta.glob('../content/faqs/*.md');
+const faqs = await Promise.all(
+    Object.entries(faqImports).map(async ([path, resolver]) => {
+        const module = (await resolver()) as any;
+        const faq = module?.default ?? module;
+        return {
+            ...faq,
+            url: '/faqs/' + path.split('/').pop().replace(/\.md$/, '')
+        };
+    })
+);
+---
+
+<Layout title={title}>
+    <h1>Frequently Asked Questions</h1>
+    <ul>
+        {
+            faqs.map((faq) => (
+                <li style="margin-bottom:2em;">
+                    <h2>{faq.frontmatter?.question}</h2>
+                    <Markdown content={faq.content || faq.rawContent || ''} />
+                </li>
+            ))
+        }
+    </ul>
+</Layout>

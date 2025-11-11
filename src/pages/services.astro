@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Markdown from '../components/Markdown.astro';
+const title = 'Services';
+
+// Load all markdown files in services content folder
+const serviceImports = import.meta.glob('../content/services/*.md');
+const services = await Promise.all(
+    Object.entries(serviceImports).map(async ([path, resolver]) => {
+        const module = (await resolver()) as any;
+        const service = module?.default ?? module;
+        return {
+            ...service,
+            url: '/services/' + path.split('/').pop().replace(/\.md$/, '')
+        };
+    })
+);
+---
+
+<Layout title={title}>
+    <h1>Our Services</h1>
+    <ul>
+        {
+            services.map((service) => (
+                <li style="margin-bottom:2em;">
+                    <h2>{service.frontmatter?.title}</h2>
+                    <Markdown content={service.content || service.rawContent || ''} />
+                </li>
+            ))
+        }
+    </ul>
+</Layout>

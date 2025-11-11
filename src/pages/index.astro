@@ -1,19 +1,38 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Adelaide Hills Lifestyle Medicine">
+    <section class="mb-10">
+        <h1 class="text-3xl font-bold mb-4">Welcome to Adelaide Hills Lifestyle Medicine</h1>
+        <p class="text-lg mb-4">Evidence-based, holistic care for your health and wellbeing, led by Dr Emma King in the Adelaide Hills, South Australia.</p>
+        <p class="mb-4">
+            Discover how Lifestyle Medicine can help you prevent, treat, and reverse chronic disease through nutrition, movement, sleep, stress management,
+            connection, and more.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 mt-6">
+            <a href="/appointments" class="btn btn-lg bg-green-700 text-white">Book a Lifestyle Medicine Appointment</a>
+            <a href="/services" class="btn btn-lg bg-blue-700 text-white">Explore Our Services</a>
+        </div>
+    </section>
+    <section class="mb-10">
+        <h2 class="text-2xl font-semibold mb-2">What is Lifestyle Medicine?</h2>
+        <p class="mb-2">
+            Lifestyle Medicine is a medical discipline focused on evidence-based lifestyle interventions to prevent, treat, and reverse chronic disease. It
+            complements standard medical care and empowers you to take charge of your health.
+        </p>
+        <a href="/what-is-lifestyle-medicine" class="underline text-blue-800">Learn more</a>
+    </section>
+    <section class="mb-10">
+        <h2 class="text-2xl font-semibold mb-2">Meet Dr Emma King</h2>
+        <p class="mb-2">
+            Dr Emma King is a specialist GP and Lifestyle Medicine physician, passionate about patient-centred, evidence-based care. She is a Fellow of the
+            Australasian Society of Lifestyle Medicine and the Royal Australian College of General Practitioners.
+        </p>
+        <a href="/about" class="underline text-blue-800">Read more about Dr King</a>
+    </section>
+    <section>
+        <h2 class="text-2xl font-semibold mb-2">Latest from the Blog</h2>
+        <a href="/blog" class="underline text-blue-800">Read our articles</a>
+    </section>
 </Layout>
